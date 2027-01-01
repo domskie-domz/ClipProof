@@ -1,0 +1,14 @@
+<!doctype html><meta charset=utf-8><title>ClipProof</title>
+<style>body{font-family:system-ui;max-width:900px;margin:40px auto;padding:0 16px}input,select,button{padding:8px;margin:4px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:8px}</style>
+<h1>ClipProof</h1><p>Track clips, views, approvals & payouts. Export proof.</p>
+<form id=f><input name=title placeholder="Clip title" required><input name=platform placeholder="Platform"><input name=views type=number placeholder=Views><input name=rate type=number step=.01 placeholder="$/1K"><select name=status><option>Pending</option><option>Approved</option><option>Rejected</option></select><button>Add</button></form>
+<p id=sum></p><table><thead><tr><th>Title<th>Platform<th>Views<th>Est. $<th>Status</thead><tbody id=t></tbody></table>
+<button onclick=exp()>Export CSV</button>
+<script>
+let d=JSON.parse(localStorage.clipproof||'[]');
+function render(){t.innerHTML=d.map(x=>`<tr><td>${x.title}<td>${x.platform}<td>${x.views}<td>${(x.views/1000*x.rate).toFixed(2)}<td>${x.status}`).join('');
+sum.textContent=`${d.length} clips · ${d.reduce((a,x)=>a+ +x.views,0)} views · $${d.filter(x=>x.status=='Approved').reduce((a,x)=>a+x.views/1000*x.rate,0).toFixed(2)} approved`;
+localStorage.clipproof=JSON.stringify(d)}
+f.onsubmit=e=>{e.preventDefault();d.push(Object.fromEntries(new FormData(f)));render();f.reset()}
+function exp(){let c='title,platform,views,rate,status\n'+d.map(x=>[x.title,x.platform,x.views,x.rate,x.status].join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c]));a.download='clipproof.csv';a.click()}
+render()</script>
