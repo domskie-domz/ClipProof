@@ -57,7 +57,11 @@ Or just open `index.html` directly — it's a single self-contained file.
 ## Related project
 
 - [InvoiceFlow](https://github.com/domskie-domz/InvoiceFlow) — invoicing & payment reminders for freelancers, by the same author.
+- [ShadePath](https://github.com/domskie-domz/ShadePath) — shaded walking routes with Gemini heat-safety explanations.
 
 ## License
 
 MIT © Dominic Hermosilla — see [LICENSE](LICENSE).
+
+## Status update (2027-01-02)
+MVP local-first ledger live in repo. Next: campaign ledger (rate/max/US% gate/deadline), duplicate-submission guard, proof-pack PDF export, then Supabase sync.
